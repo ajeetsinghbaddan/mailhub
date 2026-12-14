@@ -1,0 +1,13 @@
+{
+  "name": "mailhub",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web --prefix-colors blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "cd backend && .venv\\Scripts\\python -m uvicorn app.main:app --reload --timeout-graceful-shutdown 5",
+    "dev:web": "npm --prefix frontend run dev",
+    "migrate": "cd backend && .venv\\Scripts\\alembic upgrade head"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
